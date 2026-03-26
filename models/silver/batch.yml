@@ -1,0 +1,170 @@
+version: 2
+
+models:
+  - name: batch
+    description: "Sage batch incremental fact/staging model built from source('sage_bronze','batch')."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: base_location
+        description: "Base location identifier."
+        data_type: NUMBER
+
+      - name: base_location_no
+        description: "Base location number (external)."
+        data_type: VARCHAR
+
+      - name: batch_date
+        description: "Batch date."
+        data_type: DATE
+
+      - name: batch_title
+        description: "Batch title."
+        data_type: VARCHAR
+
+      - name: batch_no
+        description: "Unique batch number (natural/business key)."
+        data_type: NUMBER
+        tests:
+          - not_null
+          - unique
+
+      - name: created_by
+        description: "User key who created the record."
+        data_type: NUMBER
+
+      - name: created_by_login_id
+        description: "Login ID of creator."
+        data_type: VARCHAR
+
+      - name: journal
+        description: "Journal identifier/name."
+        data_type: VARCHAR
+        tests:
+          - not_null
+
+      - name: mega_entity_id
+        description: "Mega entity id (string form)."
+        data_type: VARCHAR
+        tests:
+          - not_null
+
+      - name: mega_entity_key
+        description: "Mega entity key (numeric)."
+        data_type: NUMBER
+        tests:
+          - not_null
+
+      - name: mega_entity_name
+        description: "Mega entity name."
+        data_type: VARCHAR
+
+      - name: modified_date
+        description: "Last modified timestamp (source: modified)."
+        data_type: TIMESTAMP_NTZ
+
+      - name: modified_by_id
+        description: "Modifier id (string form)."
+        data_type: VARCHAR
+
+      - name: modified_by
+        description: "Modifier user key (numeric)."
+        data_type: NUMBER
+
+      - name: modified_by_login_id
+        description: "Modifier login id."
+        data_type: VARCHAR
+
+      - name: module
+        description: "Source module."
+        data_type: VARCHAR
+
+      - name: pr_batch_key
+        description: "PR batch key."
+        data_type: NUMBER
+
+      - name: r_depreciation_schedule
+        description: "Reference to depreciation schedule."
+        data_type: NUMBER
+
+      - name: record_url
+        description: "Source system record URL."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Record number (string)."
+        data_type: VARCHAR
+
+      - name: reference_no
+        description: "Reference number."
+        data_type: VARCHAR
+
+      - name: reversed_date
+        description: "Reversed on date."
+        data_type: DATE
+
+      - name: reversed_from
+        description: "Reversed from date."
+        data_type: DATE
+
+      - name: reversed_key
+        description: "Reversal key."
+        data_type: NUMBER
+
+      - name: r_fixed_assets_log
+        description: "Reference to fixed assets log."
+        data_type: NUMBER
+
+      - name: r_pes_entry
+        description: "Reference to PES entry."
+        data_type: NUMBER
+
+      - name: schop_key
+        description: "Schedule operation key."
+        data_type: NUMBER
+
+      - name: state
+        description: "State/status."
+        data_type: VARCHAR
+
+      - name: statistical
+        description: "Statistical flag."
+        data_type: BOOLEAN
+
+      - name: sup_doc_id
+        description: "Supporting document id."
+        data_type: VARCHAR
+
+      - name: sup_doc_key
+        description: "Supporting document key."
+        data_type: NUMBER
+
+      - name: tax_implications
+        description: "Tax implications."
+        data_type: VARCHAR
+
+      - name: transaction_source
+        description: "Transaction source."
+        data_type: VARCHAR
+
+      - name: user_info_login_id
+        description: "User info login id."
+        data_type: VARCHAR
+
+      - name: user_key
+        description: "User key."
+        data_type: NUMBER
+
+      - name: created_date
+        description: "Record creation timestamp."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Record last modified timestamp."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into silver layer."
+        data_type: TIMESTAMP_NTZ

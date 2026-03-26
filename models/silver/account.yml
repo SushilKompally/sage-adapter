@@ -1,0 +1,152 @@
+version: 2
+
+models:
+  - name: account
+    description: "Sage account model built from source('sage_bronze','account')."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: account_no
+        description: "Primary account number."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: account_type
+        description: "Account type."
+        data_type: VARCHAR
+
+      - name: alternative_account
+        description: "Alternative account identifier."
+        data_type: VARCHAR
+
+      - name: category
+        description: "Account category."
+        data_type: VARCHAR
+        tests:
+          - not_null
+
+      - name: category_key
+        description: "Category key."
+        data_type: NUMBER
+        tests:
+          - not_null
+
+      - name: close_to_acct_key
+        description: "Close-to account key reference."
+        data_type: NUMBER
+
+      - name: closing_account_no
+        description: "Closing account number."
+        data_type: NUMBER
+
+      - name: closing_account_title
+        description: "Closing account title."
+        data_type: VARCHAR
+
+      - name: closing_type
+        description: "Closing type."
+        data_type: VARCHAR
+
+      - name: created_by
+        description: "User who created the record."
+        data_type: NUMBER
+
+      - name: created_by_login_id
+        description: "Login ID of creator."
+        data_type: VARCHAR
+
+      - name: enable_gl_matching
+        description: "GL matching enabled flag."
+        data_type: BOOLEAN
+
+      - name: modified_by
+        description: "User who last modified the record."
+        data_type: NUMBER
+
+      - name: modified_by_login_id
+        description: "Login ID of modifying user."
+        data_type: VARCHAR
+
+      - name: normal_balance
+        description: "Normal balance type."
+        data_type: VARCHAR
+
+      - name: record_url
+        description: "Record URL from Sage."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Record identifier (numeric)."
+        data_type: NUMBER
+
+      - name: require_class
+        description: "Require class flag."
+        data_type: BOOLEAN
+
+      - name: require_customer
+        description: "Require customer flag."
+        data_type: BOOLEAN
+
+      - name: require_dept
+        description: "Require department flag."
+        data_type: BOOLEAN
+
+      - name: require_employee
+        description: "Require employee flag."
+        data_type: BOOLEAN
+
+      - name: require_gldim_revenue_center
+        description: "Require GL dimension revenue center flag."
+        data_type: BOOLEAN
+
+      - name: require_item
+        description: "Require item flag."
+        data_type: BOOLEAN
+
+      - name: require_loc
+        description: "Require location flag."
+        data_type: BOOLEAN
+
+      - name: require_project
+        description: "Require project flag."
+        data_type: BOOLEAN
+
+      - name: require_vendor
+        description: "Require vendor flag."
+        data_type: BOOLEAN
+
+      - name: require_warehouse
+        description: "Require warehouse flag."
+        data_type: BOOLEAN
+
+      - name: status
+        description: "Account status."
+        data_type: VARCHAR
+
+      - name: subledger_control_on
+        description: "Subledger control enabled flag."
+        data_type: BOOLEAN
+
+      - name: taxable
+        description: "Taxable flag."
+        data_type: BOOLEAN
+
+      - name: title
+        description: "Account title."
+        data_type: VARCHAR
+
+      - name: created_date
+        description: "Timestamp when record was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Timestamp when record was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into silver layer."
+        data_type: TIMESTAMP_NTZ

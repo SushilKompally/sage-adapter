@@ -1,0 +1,220 @@
+version: 2
+
+models:
+  - name: location
+    description: "Sage location model built from source('sage_bronze','location'). Incremental MERGE on location_id."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: country
+        description: "Default address country (addresscountrydefault)."
+        data_type: VARCHAR
+
+      - name: business_days
+        description: "Business days configuration."
+        data_type: VARCHAR
+
+      - name: close_date
+        description: "Location close date."
+        data_type: DATE
+
+      - name: contact_info_contact_name
+        description: "Primary contact name."
+        data_type: VARCHAR
+
+      - name: contact_info_first_name
+        description: "Primary contact first name."
+        data_type: VARCHAR
+
+      - name: contact_info_last_name
+        description: "Primary contact last name."
+        data_type: VARCHAR
+
+      - name: contact_info_mail_address_1
+        description: "Mailing address line 1."
+        data_type: VARCHAR
+
+      - name: contact_info_mail_address_city
+        description: "Mailing address city."
+        data_type: VARCHAR
+
+      - name: contact_info_mail_address_country
+        description: "Mailing address country."
+        data_type: VARCHAR
+
+      - name: contact_info_mail_address_country_code
+        description: "Mailing address country code."
+        data_type: VARCHAR
+
+      - name: contact_info_mail_address_state
+        description: "Mailing address state."
+        data_type: VARCHAR
+
+      - name: contact_info_mail_address_zip
+        description: "Mailing address ZIP/postal code."
+        data_type: NUMBER
+
+      - name: contact_info_print_as
+        description: "Contact print-as."
+        data_type: VARCHAR
+
+      - name: contact_key
+        description: "Contact key (numeric)."
+        data_type: NUMBER
+
+      - name: cpm
+        description: "CPM field (string)."
+        data_type: VARCHAR
+
+      - name: created_by
+        description: "User key who created the record."
+        data_type: NUMBER
+
+      - name: created_by_login_id
+        description: "Creator login ID."
+        data_type: VARCHAR
+
+      - name: cust_title
+        description: "Custom title."
+        data_type: VARCHAR
+
+      - name: district_manager
+        description: "District manager name."
+        data_type: VARCHAR
+
+      - name: entity
+        description: "Entity identifier."
+        data_type: VARCHAR
+
+      - name: federal_id
+        description: "Federal ID / tax identifier."
+        data_type: VARCHAR
+
+      - name: first_month
+        description: "First month of fiscal period."
+        data_type: NUMBER
+
+      - name: first_month_tax
+        description: "First month of tax period."
+        data_type: NUMBER
+
+      - name: has_ie_relation
+        description: "Has inter-entity relation flag."
+        data_type: BOOLEAN
+
+      - name: is_root
+        description: "Is root location flag."
+        data_type: BOOLEAN
+
+      - name: location_cohort_open_date
+        description: "Cohort open date for location."
+        data_type: DATE
+
+      - name: location_open_date
+        description: "Location open date."
+        data_type: DATE
+
+      - name: location_id
+        description: "Primary location identifier."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: location_type
+        description: "Location type."
+        data_type: VARCHAR
+
+      - name: model_type
+        description: "Model type."
+        data_type: VARCHAR
+
+      - name: modified_by
+        description: "User key who last modified the record."
+        data_type: NUMBER
+
+      - name: modified_by_login_id
+        description: "Modifier login ID."
+        data_type: VARCHAR
+
+      - name: name
+        description: "Location name."
+        data_type: VARCHAR
+
+      - name: parent_id
+        description: "Parent location ID."
+        data_type: VARCHAR
+
+      - name: parent_key
+        description: "Parent key (numeric)."
+        data_type: NUMBER
+
+      - name: parent_name
+        description: "Parent location name."
+        data_type: VARCHAR
+
+      - name: project_type
+        description: "Project type."
+        data_type: VARCHAR
+
+      - name: record_url
+        description: "Record URL from Sage."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Record number (numeric)."
+        data_type: NUMBER
+
+      - name: report_print_as
+        description: "Report print-as."
+        data_type: VARCHAR
+
+      - name: revenue_stream
+        description: "Revenue stream."
+        data_type: VARCHAR
+
+      - name: site_status
+        description: "Site status."
+        data_type: VARCHAR
+
+      - name: site_type
+        description: "Site type."
+        data_type: VARCHAR
+
+      - name: sort_order
+        description: "Sort order."
+        data_type: NUMBER
+
+      - name: stage
+        description: "Stage."
+        data_type: VARCHAR
+
+      - name: start_date
+        description: "Start date."
+        data_type: DATE
+
+      - name: status
+        description: "Location status."
+        data_type: VARCHAR
+
+      - name: tax_id
+        description: "Tax ID."
+        data_type: VARCHAR
+
+      - name: weekends
+        description: "Weekends configuration."
+        data_type: VARCHAR
+
+      - name: created_date
+        description: "Timestamp when the record was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Timestamp when the record was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

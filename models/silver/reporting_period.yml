@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: reporting_period
+    description: "Sage reporting period model built from source('sage_bronze','reporting_period'). Incremental MERGE on record_no."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: budgeting
+        description: "Budgeting enabled flag for the period."
+        data_type: BOOLEAN
+
+      - name: date_type
+        description: "Date type code/value for the reporting period."
+        data_type: NUMBER(38,6)
+
+      - name: end_date
+        description: "Reporting period end date."
+        data_type: DATE
+
+      - name: header_1
+        description: "Report header 1."
+        data_type: VARCHAR
+
+      - name: header_2
+        description: "Report header 2."
+        data_type: VARCHAR
+
+      - name: name
+        description: "Reporting period name."
+        data_type: VARCHAR
+
+      - name: record_url
+        description: "Record URL from Sage."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Unique record number (business key)."
+        data_type: NUMBER
+        tests:
+          - not_null
+          - unique
+
+      - name: start_date
+        description: "Reporting period start date."
+        data_type: DATE
+
+      - name: status
+        description: "Reporting period status."
+        data_type: VARCHAR
+
+      - name: created_date
+        description: "Timestamp when the period record was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Timestamp when the period record was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

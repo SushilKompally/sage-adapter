@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: currency
+    description: "Sage currency model built from source('sage_bronze', 'currency')."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: currency_id
+        description: "Primary currency identifier."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: currency_name
+        description: "Name of the currency."
+        data_type: VARCHAR
+
+      - name: symbol
+        description: "Currency symbol (e.g., $, €, £)."
+        data_type: VARCHAR
+
+      - name: created_at
+        description: "created_at field from source;"
+        data_type: TIMESTAMP_NTZ
+        tests:
+          - not_null
+      
+      - name: updated_at
+        description: "Updated_at field from source;"
+        data_type: TIMESTAMP_NTZ
+        tests:
+          - not_null
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

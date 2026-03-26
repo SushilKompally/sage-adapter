@@ -1,0 +1,176 @@
+version: 2
+
+models:
+  - name: employee
+    description: "Sage employee model built from source('sage_bronze','employee'). Incremental MERGE on employee_id."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: contact_name
+        description: "Employee contact name."
+        data_type: VARCHAR
+
+      - name: contact_key
+        description: "Contact key (numeric)."
+        data_type: NUMBER
+
+      - name: created_by
+        description: "User key who created the record."
+        data_type: NUMBER
+
+      - name: department_id
+        description: "Department identifier."
+        data_type: VARCHAR
+
+      - name: class_id
+        description: "class identifier."
+        data_type: NUMBER
+
+      - name: department_key
+        description: "Department key."
+        data_type: NUMBER
+
+      - name: employee_id
+        description: "Primary employee identifier."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: employee_type
+        description: "Employee type (string)."
+        data_type: VARCHAR
+
+      - name: employee_type_id
+        description: "Employee type key (numeric)."
+        data_type: NUMBER
+
+      - name: entity_id
+        description: "Entity identifier."
+        data_type: VARCHAR
+
+      - name: file_payment_service
+        description: "File payment service name/flag (string)."
+        data_type: VARCHAR
+
+      - name: generic
+        description: "Generic employee flag."
+        data_type: BOOLEAN
+
+      - name: location_id
+        description: "Location identifier."
+        data_type: VARCHAR
+
+      - name: location_key
+        description: "Location key."
+        data_type: NUMBER
+
+      - name: mega_entity_id
+        description: "Mega entity ID (string)."
+        data_type: VARCHAR
+
+      - name: mega_entity_key
+        description: "Mega entity key (numeric)."
+        data_type: NUMBER
+
+      - name: mega_entity_name
+        description: "Mega entity name."
+        data_type: VARCHAR
+
+      - name: merge_payment_req
+        description: "Merge payment required flag."
+        data_type: BOOLEAN
+
+      - name: modified_by
+        description: "User key who last modified the record."
+        data_type: NUMBER
+
+      - name: parent_key
+        description: "Parent key (numeric)."
+        data_type: NUMBER
+
+      - name: payment_notify
+        description: "Payment notification flag."
+        data_type: BOOLEAN
+
+      - name: personal_info_company_name
+        description: "Personal info: company name."
+        data_type: VARCHAR
+
+      - name: personal_info_contact_name
+        description: "Personal info: contact name."
+        data_type: VARCHAR
+
+      - name: personal_info_email_1
+        description: "Personal info: primary email."
+        data_type: VARCHAR
+
+      - name: personal_info_first_name
+        description: "Personal info: first name."
+        data_type: VARCHAR
+
+      - name: personal_info_initial
+        description: "Personal info: middle initial."
+        data_type: VARCHAR
+
+      - name: personal_info_last_name
+        description: "Personal info: last name."
+        data_type: VARCHAR
+
+      - name: personal_info_mail_address_country
+        description: "Personal info: mailing address country."
+        data_type: VARCHAR
+
+      - name: personal_info_mail_address_country_code
+        description: "Personal info: mailing address country code."
+        data_type: VARCHAR
+
+      - name: personal_info_phone_1
+        description: "Personal info: primary phone."
+        data_type: VARCHAR
+
+      - name: personal_info_print_as
+        description: "Personal info: print-as."
+        data_type: VARCHAR
+
+      - name: post_actual_cost
+        description: "Post actual cost flag."
+        data_type: BOOLEAN
+
+      - name: record_url
+        description: "Record URL from Sage."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Record number (numeric)."
+        data_type: NUMBER
+
+      - name: status
+        description: "Employee status."
+        data_type: VARCHAR
+
+      - name: supervisor_id
+        description: "Supervisor identifier."
+        data_type: VARCHAR
+
+      - name: supervisor_name
+        description: "Supervisor name."
+        data_type: VARCHAR
+
+      - name: title
+        description: "Employee title."
+        data_type: VARCHAR
+
+      - name: created_date
+        description: "Timestamp when the employee record was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Timestamp when the employee record was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

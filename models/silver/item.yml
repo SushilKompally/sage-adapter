@@ -1,0 +1,304 @@
+version: 2
+
+models:
+  - name: item
+    description: "Sage item master model built from source('sage_bronze','item'). Incremental MERGE on item_id."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: allow_backorder
+        description: "Allow backorder flag."
+        data_type: BOOLEAN
+
+      - name: allow_multiple_tax_grps
+        description: "Allow multiple tax groups flag."
+        data_type: BOOLEAN
+
+      - name: auto_print_label
+        description: "Auto print label flag."
+        data_type: BOOLEAN
+
+      - name: base_price
+        description: "Base price (numeric)."
+        data_type: NUMBER
+
+      - name: base_uom
+        description: "Base unit of measure."
+        data_type: VARCHAR
+
+      - name: buy_to_order
+        description: "Buy-to-order flag."
+        data_type: BOOLEAN
+
+      - name: cn_default_bundle
+        description: "CN default bundle flag."
+        data_type: BOOLEAN
+
+      - name: compliant_item
+        description: "Compliant item flag."
+        data_type: BOOLEAN
+
+      - name: compute_for_short_term
+        description: "Compute for short term flag."
+        data_type: BOOLEAN
+
+      - name: contract_enabled
+        description: "Contract enabled flag."
+        data_type: BOOLEAN
+
+      - name: cost_method
+        description: "Costing method."
+        data_type: VARCHAR
+
+      - name: created_by
+        description: "User key who created the item."
+        data_type: NUMBER
+
+      - name: default_conversion_type
+        description: "Default conversion type."
+        data_type: VARCHAR
+
+      - name: default_replenishment_uom
+        description: "Default replenishment UoM."
+        data_type: VARCHAR
+
+      - name: default_revrec_templ_key
+        description: "Default revenue recognition template key."
+        data_type: NUMBER
+
+      - name: def_contract_deferral_status
+        description: "Default contract deferral status."
+        data_type: VARCHAR
+
+      - name: def_contract_delivery_status
+        description: "Default contract delivery status."
+        data_type: VARCHAR
+
+      - name: deferred_rev_acct_key
+        description: "Deferred revenue account key."
+        data_type: NUMBER
+
+      - name: drop_ship
+        description: "Drop ship flag."
+        data_type: BOOLEAN
+
+      - name: enable_replenishment
+        description: "Enable replenishment flag."
+        data_type: BOOLEAN
+
+      - name: enable_fulfillment
+        description: "Enable fulfillment flag."
+        data_type: BOOLEAN
+
+      - name: enable_landed_cost
+        description: "Enable landed cost flag."
+        data_type: BOOLEAN
+
+      - name: engineering_approval
+        description: "Engineering approval flag."
+        data_type: BOOLEAN
+
+      - name: description
+        description: "Extended item description."
+        data_type: VARCHAR
+
+      - name: gift_card
+        description: "Gift card flag."
+        data_type: BOOLEAN
+
+      - name: gl_group
+        description: "GL group."
+        data_type: VARCHAR
+
+      - name: gl_grp_key
+        description: "GL group key."
+        data_type: NUMBER
+
+      - name: has_start_end_dates
+        description: "Has start/end dates flag."
+        data_type: BOOLEAN
+
+      - name: i_on_hand
+        description: "Inventory on hand."
+        data_type: NUMBER(38,6)
+
+      - name: i_on_order
+        description: "Inventory on order."
+        data_type: NUMBER
+
+      - name: is_supply_item
+        description: "Is supply item flag."
+        data_type: BOOLEAN
+
+      - name: item_gl_group_defrr_gl_account_acct_no
+        description: "Deferred revenue GL account number (from GL group)."
+        data_type: NUMBER
+
+      - name: item_id
+        description: "Primary item identifier."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: item_type
+        description: "Item type."
+        data_type: VARCHAR
+
+      - name: i_uncommitted
+        description: "Inventory uncommitted."
+        data_type: NUMBER(38,6)
+
+      - name: max_order_qty
+        description: "Maximum order quantity."
+        data_type: NUMBER
+
+      - name: modified_by
+        description: "User key who last modified the item."
+        data_type: NUMBER
+
+      - name: mrr
+        description: "MRR flag."
+        data_type: BOOLEAN
+
+      - name: name
+        description: "Item short name."
+        data_type: VARCHAR
+
+      - name: note
+        description: "Item note."
+        data_type: VARCHAR
+
+      - name: product_line_id
+        description: "Product line identifier."
+        data_type: VARCHAR
+
+      - name: product_line_record_no
+        description: "Product line record number."
+        data_type: NUMBER
+
+      - name: product_type
+        description: "Product type."
+        data_type: VARCHAR
+
+      - name: quality_control_approval
+        description: "Quality control approval flag."
+        data_type: BOOLEAN
+
+      - name: record_url
+        description: "Record URL from Sage."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Record number (numeric)."
+        data_type: NUMBER
+
+      - name: reorder_point
+        description: "Reorder point."
+        data_type: NUMBER
+
+      - name: reorder_qty
+        description: "Reorder quantity."
+        data_type: NUMBER
+
+      - name: replenishment_method
+        description: "Replenishment method."
+        data_type: VARCHAR
+
+      - name: restricted_item
+        description: "Restricted item flag."
+        data_type: BOOLEAN
+
+      - name: rev_printing
+        description: "Revenue printing option."
+        data_type: VARCHAR
+
+      - name: safety_stock
+        description: "Safety stock level."
+        data_type: NUMBER
+
+      - name: safety_item
+        description: "Safety item flag."
+        data_type: BOOLEAN
+
+      - name: sales_approval
+        description: "Sales approval flag."
+        data_type: BOOLEAN
+
+      - name: standard_cost
+        description: "Standard cost."
+        data_type: NUMBER(38,6)
+
+      - name: status
+        description: "Item status."
+        data_type: VARCHAR
+
+      - name: taxable
+        description: "Taxable flag."
+        data_type: BOOLEAN
+
+      - name: uom_inv_uom_detail_unit
+        description: "Inventory UoM detail unit."
+        data_type: VARCHAR
+
+      - name: uom_po_uom_detail_conv_factor
+        description: "PO UoM conversion factor."
+        data_type: NUMBER
+
+      - name: uom_po_uom_detail_unit
+        description: "PO UoM detail unit."
+        data_type: VARCHAR
+
+      - name: uom_so_uom_detail_conv_factor
+        description: "SO UoM conversion factor."
+        data_type: NUMBER
+
+      - name: uom_so_uom_detail_unit
+        description: "SO UoM detail unit."
+        data_type: VARCHAR
+
+      - name: uom_grp
+        description: "UoM group."
+        data_type: VARCHAR
+
+      - name: uom_grp_key
+        description: "UoM group key."
+        data_type: NUMBER
+
+      - name: vsoe_category
+        description: "VSOE category."
+        data_type: VARCHAR
+
+      - name: vsoe_dlvr_status
+        description: "VSOE delivery status."
+        data_type: VARCHAR
+
+      - name: vsoe_rev_def_status
+        description: "VSOE revenue deferral status."
+        data_type: VARCHAR
+
+      - name: web_enabled
+        description: "Web enabled flag."
+        data_type: BOOLEAN
+
+      - name: created_date
+        description: "Timestamp when the item was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: when_last_received
+        description: "Date item was last received."
+        data_type: DATE
+
+      - name: when_last_sold
+        description: "Date item was last sold."
+        data_type: DATE
+
+      - name: last_modified_date
+        description: "Timestamp when the item was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: sage_bronze
+    description: "Silver (curated) Sage models—typed, cleaned, and incremental-merged."
+    database: "{{ var('DATA_PLATFORM_DB', 'DATA_PLATFORM_DB') }}"
+    schema: "{{ var('RAW_SAGE', 'RAW_SAGE') }}"
+    quoting:
+      database: false
+      schema: false
+      identifier: false
+
+    tables:
+      - name: account
+        description: "Sage account (incremental, unique_key=account_no)."
+
+      - name: currency
+        description: "Sage currency (incremental, unique_key=currency_id)."
+
+      - name: customer
+        description: "Sage customer (incremental, unique_key=customer_id)."
+
+      - name: department
+        description: "Sage department (incremental, unique_key=department_id)."
+
+      - name: detail
+        description: "Sage GL detail lines (incremental, unique_key=record_no)."
+
+      - name: employee
+        description: "Sage employee (incremental, unique_key=employee_id)."
+
+      - name: entry
+        description: "Sage entries (incremental, unique_key=record_no)."
+
+      - name: item
+        description: "Sage item master (incremental, unique_key=item_id)."
+
+      - name: location_entity
+        description: "Sage location entity (incremental, unique_key=record_no)."
+
+      - name: location
+        description: "Sage locations (incremental, unique_key=location_id)."
+
+      - name: reporting_period
+        description: "Sage reporting periods (incremental, unique_key=record_no)."
+
+      - name: batch
+        description: "Sage batches (incremental, unique_key=batch_no)."

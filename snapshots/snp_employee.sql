@@ -1,0 +1,65 @@
+{% snapshot snp_employee %}
+    {{
+        config(
+            unique_key="employee_id",
+            strategy="check",
+            check_cols=[
+                "created_date",
+                "department_id",
+                "personal_info_email_1",
+                "employee_type_id",
+                "entity_id",
+                "status",
+                "last_modified_date",
+                "location_id",
+                "mega_entity_id",
+                "title"
+
+            ]
+        )
+    }}
+
+    select
+        contact_name,
+        contact_key,
+        created_by,
+        department_id,
+        department_key,
+        class_id,
+        employee_id,
+        employee_type,
+        employee_type_id,
+        entity_id,
+        file_payment_service,
+        generic,
+        location_id,
+        location_key,
+        mega_entity_id,
+        mega_entity_key,
+        mega_entity_name,
+        merge_payment_req,
+        modified_by,
+        parent_key,
+        payment_notify,
+        personal_info_company_name,
+        personal_info_contact_name,
+        personal_info_email_1,
+        personal_info_first_name,
+        personal_info_initial,
+        personal_info_last_name,
+        personal_info_mail_address_country,
+        personal_info_mail_address_country_code,
+        personal_info_phone_1,
+        personal_info_print_as,
+        post_actual_cost,
+        record_url,
+        record_no,
+        status,
+        supervisor_id,
+        supervisor_name,
+        title,
+        created_date,
+        last_modified_date,
+        silver_load_date
+    from {{ ref("employee") }}
+{% endsnapshot %}

@@ -1,0 +1,140 @@
+version: 2
+
+models:
+  - name: location_entity
+    description: "Sage location entity model built from source('sage_bronze','location_entity'). Incremental MERGE on record_no."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: accounting_type
+        description: "Accounting type of the location entity."
+        data_type: VARCHAR
+
+      - name: address_country_default
+        description: "Default address country."
+        data_type: VARCHAR
+
+      - name: business_days
+        description: "Business days configuration."
+        data_type: VARCHAR
+
+      - name: created_by
+        description: "User key who created the record."
+        data_type: NUMBER
+
+      - name: cust_title
+        description: "Custom title."
+        data_type: VARCHAR
+
+      - name: default_partial_exempt
+        description: "Default partial exempt flag."
+        data_type: BOOLEAN
+
+      - name: enable_legal_contact
+        description: "Enable legal contact flag."
+        data_type: BOOLEAN
+
+      - name: enable_legal_contact_tpar
+        description: "Enable legal contact TPAR flag."
+        data_type: BOOLEAN
+
+      - name: entity
+        description: "Entity identifier."
+        data_type: VARCHAR
+
+      - name: federal_id
+        description: "Federal ID / tax identifier."
+        data_type: VARCHAR
+
+      - name: first_month
+        description: "First month of the fiscal period."
+        data_type: NUMBER
+
+      - name: first_month_tax
+        description: "First month for tax period."
+        data_type: NUMBER
+
+      - name: has_ie_relation
+        description: "Has inter-entity relation flag."
+        data_type: BOOLEAN
+
+      - name: is_limited_entity
+        description: "Limited entity status (string form)."
+        data_type: VARCHAR
+
+      - name: is_root
+        description: "Is root entity flag."
+        data_type: BOOLEAN
+
+      - name: legal_country_code
+        description: "Legal country code."
+        data_type: VARCHAR
+
+      - name: location_id
+        description: "Location identifier."
+        data_type: VARCHAR
+
+      - name: modified_by
+        description: "User key who last modified the record."
+        data_type: NUMBER
+
+      - name: name
+        description: "Location entity name."
+        data_type: VARCHAR
+
+      - name: op_country
+        description: "Operating country."
+        data_type: VARCHAR
+
+      - name: partial_exempt
+        description: "Partial exempt flag."
+        data_type: BOOLEAN
+
+      - name: record_url
+        description: "Record URL from Sage."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Unique record number (business key)."
+        data_type: NUMBER
+        tests:
+          - not_null
+          - unique
+
+      - name: report_print_as
+        description: "Report print-as value."
+        data_type: VARCHAR
+
+      - name: start_open
+        description: "Start open date."
+        data_type: DATE
+
+      - name: status
+        description: "Status of the location entity."
+        data_type: VARCHAR
+
+      - name: statutory_reporting_period
+        description: "Statutory reporting period start date."
+        data_type: DATE
+
+      - name: tax_id
+        description: "Tax ID."
+        data_type: VARCHAR
+
+      - name: weekends
+        description: "Weekends configuration."
+        data_type: VARCHAR
+
+      - name: created_date
+        description: "Timestamp when the record was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Timestamp when the record was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

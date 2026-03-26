@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: customer
+    description: "Sage customer model built from source('sage_bronze','customer')."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: account_key
+        description: "Numeric account key."
+        data_type: NUMBER
+        tests:
+          - not_null
+
+      - name: ar_account
+        description: "Accounts receivable account key."
+        data_type: NUMBER
+        tests:
+          - not_null
+
+      - name: ar_account_title
+        description: "Title of the AR account."
+        data_type: VARCHAR
+
+      - name: ar_invoice_print_template_id
+        description: "Invoice print template identifier."
+        data_type: VARCHAR
+
+      - name: created_by
+        description: "User who created the customer record."
+        data_type: NUMBER
+
+      - name: created_by_login_id
+        description: "Login ID of the creator."
+        data_type: VARCHAR
+
+      - name: customer_id
+        description: "Primary Sage customer identifier."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: cust_type
+        description: "Customer type."
+        data_type: VARCHAR
+
+      - name: cust_type_key
+        description: "Customer type key."
+        data_type: NUMBER
+        tests:
+          - not_null
+
+      - name: delivery_options
+        description: "Delivery options configuration."
+        data_type: VARCHAR
+
+      - name: display_contact_cellphone
+        description: "Contact cellphone number."
+        data_type: VARCHAR
+
+      - name: display_contact_company_name
+        description: "Contact company name."
+        data_type: VARCHAR
+
+      - name: display_contact_contact_name
+        description: "Contact name."
+        data_type: VARCHAR
+
+      - name: display_contact_email_1
+        description: "Primary contact email."
+        data_type: VARCHAR
+
+      - name: display_contact_email_2
+        description: "Secondary contact email."
+        data_type: VARCHAR
+
+      - name: display_contact_first_name
+        description: "Contact first name."
+        data_type: VARCHAR
+
+      - name: display_contact_last_name
+        description: "Contact last name."
+        data_type: VARCHAR
+
+      - name: display_contact_mail_address_city
+        description: "Mailing address city for contact."
+        data_type: VARCHAR
+
+      - name: status
+        description: "Customer status."
+        data_type: VARCHAR
+
+      - name: total_due
+        description: "Total outstanding due amount."
+        data_type: NUMBER(38,6)
+
+      - name: created_date
+        description: "Timestamp when customer was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Timestamp when customer was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

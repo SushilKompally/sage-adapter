@@ -1,0 +1,55 @@
+{% snapshot snp_batch %}
+    {{
+        config(
+            unique_key="batch_no", 
+            strategy="check",
+            check_cols=[
+                "record_no",
+                "batch_date",
+                "batch_title",
+                "last_modified_date"
+            ]
+        )
+    }}
+
+    select
+        base_location,
+        base_location_no,
+        batch_date,
+        batch_title,
+        batch_no,
+        created_by,
+        created_by_login_id,
+        journal,
+        mega_entity_id,
+        mega_entity_key,
+        mega_entity_name,
+        modified_date,
+        modified_by_id,
+        modified_by,
+        modified_by_login_id,
+        module,
+        pr_batch_key,
+        r_depreciation_schedule,
+        record_url,
+        record_no,
+        reference_no,
+        reversed_date,
+        reversed_from,
+        reversed_key,
+        r_fixed_assets_log,
+        r_pes_entry,
+        schop_key,
+        state,
+        statistical,
+        sup_doc_id,
+        sup_doc_key,
+        tax_implications,
+        transaction_source,
+        user_info_login_id,
+        user_key,
+        created_date,
+        last_modified_date,
+        silver_load_date
+    from {{ ref("batch") }}
+{% endsnapshot %}

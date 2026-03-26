@@ -1,0 +1,340 @@
+version: 2
+
+models:
+  - name: detail
+    description: "Sage GL detail model built from source('sage_bronze','detail'). Incremental MERGE on record_no."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: account_no
+        description: "GL account number."
+        data_type: VARCHAR
+
+      - name: account_title
+        description: "GL account title."
+        data_type: VARCHAR
+
+      - name: adj
+        description: "Adjustment flag."
+        data_type: BOOLEAN
+
+      - name: amount
+        description: "Line amount in transaction currency."
+        data_type: NUMBER(38,6)
+
+      - name: au_created_by
+        description: "Audit field: user who created the line."
+        data_type: NUMBER
+
+      - name: au_created_date
+        description: "Audit field: when the line was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: base_currency
+        description: "Base currency code."
+        data_type: VARCHAR
+
+      - name: batch_date
+        description: "Posting batch date."
+        data_type: DATE
+
+      - name: batch_no
+        description: "Batch number."
+        data_type: NUMBER
+
+      - name: batch_state
+        description: "State/status of the batch."
+        data_type: VARCHAR
+
+      - name: batch_title
+        description: "Batch title/description."
+        data_type: VARCHAR
+
+      - name: batch_key
+        description: "Batch key (string form)."
+        data_type: VARCHAR
+
+      - name: book_id
+        description: "Book identifier (e.g., corporate/statutory)."
+        data_type: VARCHAR
+
+      - name: class_dim_key
+        description: "Class dimension key (boolean source coerced)."
+        data_type: BOOLEAN
+
+      - name: class_id
+        description: "Class identifier (string)."
+        data_type: VARCHAR
+
+      - name: class_name
+        description: "Class name."
+        data_type: VARCHAR
+
+      - name: cleared
+        description: "Cleared flag (string form)."
+        data_type: VARCHAR
+
+      - name: cleared_deprecated
+        description: "Legacy cleared flag (boolean)."
+        data_type: BOOLEAN
+
+      - name: clear_date
+        description: "Date cleared."
+        data_type: DATE
+
+      - name: created_by
+        description: "Creator (string form)."
+        data_type: VARCHAR
+
+      - name: credit_amount
+        description: "Credit amount."
+        data_type: NUMBER(38,6)
+
+      - name: currency
+        description: "Transaction currency."
+        data_type: VARCHAR
+
+      - name: cust_entity
+        description: "Customer entity key."
+        data_type: NUMBER
+
+      - name: customer_dim_key
+        description: "Customer dimension key."
+        data_type: NUMBER
+
+      - name: customer_id
+        description: "Customer identifier (string)."
+        data_type: VARCHAR
+
+      - name: customer_name
+        description: "Customer name."
+        data_type: VARCHAR
+
+      - name: debit_amount
+        description: "Debit amount."
+        data_type: NUMBER(38,6)
+
+      - name: department_id
+        description: "Department identifier (string)."
+        data_type: VARCHAR
+
+      - name: department_title
+        description: "Department title/name."
+        data_type: VARCHAR
+
+      - name: description
+        description: "Line description."
+        data_type: VARCHAR
+
+      - name: doc_number
+        description: "Document number."
+        data_type: VARCHAR
+
+      - name: document
+        description: "Document type/name."
+        data_type: VARCHAR
+
+      - name: entry_date
+        description: "Entry date."
+        data_type: DATE
+
+      - name: entry_state
+        description: "Entry state/status."
+        data_type: VARCHAR
+
+      - name: entry_description
+        description: "Entry description (normalized)."
+        data_type: VARCHAR
+
+      - name: financial_entity
+        description: "Financial entity identifier."
+        data_type: VARCHAR
+
+      - name: gl_dim_revenue_center
+        description: "GL dimension revenue center key."
+        data_type: NUMBER
+
+      - name: gl_entry_key
+        description: "GL entry key."
+        data_type: NUMBER
+
+      - name: item_dim_key
+        description: "Item dimension key."
+        data_type: NUMBER
+
+      - name: item_id
+        description: "Item identifier (string)."
+        data_type: VARCHAR
+
+      - name: item_name
+        description: "Item name."
+        data_type: VARCHAR
+
+      - name: line_no
+        description: "Line number."
+        data_type: NUMBER
+
+      - name: location_id
+        description: "Location identifier (string)."
+        data_type: VARCHAR
+
+      - name: location_name
+        description: "Location name."
+        data_type: VARCHAR
+
+      - name: modified_date
+        description: "When the line was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: modified_by
+        description: "User key who last modified the line."
+        data_type: NUMBER
+
+      - name: module_key
+        description: "Module key (string form)."
+        data_type: VARCHAR
+
+      - name: ownership_key
+        description: "Ownership key."
+        data_type: NUMBER
+
+      - name: pr_cleared
+        description: "Pre-reconciliation cleared flag."
+        data_type: BOOLEAN
+
+      - name: pr_clear_date
+        description: "Pre-reconciliation clear date."
+        data_type: DATE
+
+      - name: pr_description
+        description: "Pre-reconciliation description."
+        data_type: VARCHAR
+
+      - name: project_dim_key
+        description: "Project dimension key."
+        data_type: NUMBER
+
+      - name: project_id
+        description: "Project identifier (string)."
+        data_type: VARCHAR
+
+      - name: project_name
+        description: "Project name."
+        data_type: VARCHAR
+
+      - name: r_depreciation_summary
+        description: "Reference to depreciation summary."
+        data_type: NUMBER
+
+      - name: record_id
+        description: "Record id (string)."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Unique record number (business key)."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: record_type
+        description: "Record type."
+        data_type: VARCHAR
+
+      - name: reference_no
+        description: "Reference number."
+        data_type: VARCHAR
+
+      - name: state
+        description: "State/status."
+        data_type: VARCHAR
+
+      - name: statistical
+        description: "Statistical flag."
+        data_type: BOOLEAN
+
+      - name: symbol
+        description: "Currency symbol."
+        data_type: VARCHAR
+
+      - name: total_due
+        description: "Total amount due (header-level if provided on detail)."
+        data_type: NUMBER(38,6)
+
+      - name: total_entered
+        description: "Total amount entered."
+        data_type: NUMBER(38,6)
+
+      - name: total_paid
+        description: "Total amount paid."
+        data_type: NUMBER(38,6)
+
+      - name: tr_type
+        description: "Transaction type code."
+        data_type: NUMBER
+
+      - name: trx_amount
+        description: "Transaction amount."
+        data_type: NUMBER(38,6)
+
+      - name: trx_credit_amount
+        description: "Transaction credit amount."
+        data_type: NUMBER(38,6)
+
+      - name: trx_debit_amount
+        description: "Transaction debit amount."
+        data_type: NUMBER(38,6)
+      
+      - name: quantity
+        description: "Transaction debit amount."
+        data_type: NUMBER(38,6)
+
+      - name: vend_entity
+        description: "Vendor entity key."
+        data_type: NUMBER
+
+      - name: vendor_dim_key
+        description: "Vendor dimension key."
+        data_type: NUMBER
+
+      - name: vendor_id
+        description: "Vendor id (numeric in source, cast to integer)."
+        data_type: NUMBER
+
+      - name: vendor_name
+        description: "Vendor name."
+        data_type: VARCHAR
+
+      - name: warehouse_dim_key
+        description: "Warehouse dimension key."
+        data_type: NUMBER
+
+      - name: warehouse_id
+        description: "Warehouse id (string)."
+        data_type: VARCHAR
+
+      - name: warehouse_name
+        description: "Warehouse name."
+        data_type: VARCHAR
+
+      - name: created_date
+        description: "Record creation date."
+        data_type: DATE
+
+      - name: when_due
+        description: "When the amount is due."
+        data_type: DATE
+
+      - name: last_modified_date
+        description: "Record last modified timestamp."
+        data_type: TIMESTAMP_NTZ
+
+      - name: when_paid
+        description: "When the amount was paid."
+        data_type: DATE
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ

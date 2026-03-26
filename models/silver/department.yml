@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: department
+    description: "Sage department model built from source('sage_bronze','department')."
+    config:
+      contract:
+        enforced: true
+
+    columns:
+      - name: created_by
+        description: "User who created the department record."
+        data_type: NUMBER
+
+      - name: cust_title
+        description: "Custom title for department."
+        data_type: VARCHAR
+
+      - name: department_id
+        description: "Primary department identifier."
+        data_type: VARCHAR
+        tests:
+          - not_null
+          - unique
+
+      - name: modified_by
+        description: "User who last modified the department record."
+        data_type: NUMBER
+
+      - name: parent_id
+        description: "Parent department ID."
+        data_type: VARCHAR
+
+      - name: parent_key
+        description: "Numeric parent key."
+        data_type: NUMBER
+
+      - name: parent_name
+        description: "Parent department name."
+        data_type: VARCHAR
+
+      - name: record_url
+        description: "Record URL from Sage."
+        data_type: VARCHAR
+
+      - name: record_no
+        description: "Record number (numeric)."
+        data_type: NUMBER
+
+      - name: status
+        description: "Department status."
+        data_type: VARCHAR
+
+      - name: supervisor_id
+        description: "Supervisor ID."
+        data_type: VARCHAR
+
+      - name: supervisor_key
+        description: "Supervisor key."
+        data_type: NUMBER
+
+      - name: supervisor_name
+        description: "Supervisor name."
+        data_type: VARCHAR
+
+      - name: department_name
+        description: "Department official name."
+        data_type: VARCHAR
+
+      - name: created_date
+        description: "Timestamp when the department was created."
+        data_type: TIMESTAMP_NTZ
+
+      - name: last_modified_date
+        description: "Timestamp when the department was last modified."
+        data_type: TIMESTAMP_NTZ
+
+      - name: silver_load_date
+        description: "Ingestion timestamp into the silver layer."
+        data_type: TIMESTAMP_NTZ
